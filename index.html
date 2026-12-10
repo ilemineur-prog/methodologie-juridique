@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Méthodologie juridique</title>
+  <meta name="description" content="Support de cours de méthodologie juridique : outils, vidéos et exercices.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#app">Aller au contenu</a>
+
+  <header class="topbar">
+    <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-controls="sidebar" aria-expanded="false"></button>
+    <a class="brand" href="#/">
+      <span class="brand-mark" aria-hidden="true">§</span>
+      <span class="brand-name" id="brand-name">Méthodologie juridique</span>
+    </a>
+    <form class="search" role="search" id="search-form" autocomplete="off">
+      <label class="sr-only" for="q">Rechercher dans le site</label>
+      <span class="search-icon" id="search-icon" aria-hidden="true"></span>
+      <input id="q" type="search" placeholder="Rechercher (ex. référencement, Stradalex…)" enterkeyhint="search">
+    </form>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navigation du site"></aside>
+    <div class="scrim" id="scrim"></div>
+    <main id="app" tabindex="-1"></main>
+  </div>
+
+  <footer class="footer"><span id="footer-text"></span></footer>
+
+  <noscript><p style="padding:2rem">Ce site nécessite JavaScript pour afficher son contenu.</p></noscript>
+
+  <script src="assets/content.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
