@@ -5,7 +5,340 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Méthodologie juridique</title>
   <meta name="description" content="Support de cours de méthodologie juridique : outils, vidéos et exercices.">
-  <link rel="stylesheet" href="assets/style.css">
+  <style>:root {
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --ink: #1d2433;
+  --muted: #5d6678;
+  --line: #e6e1d6;
+  --brand: #16524f;
+  --c: #16524f;
+  --radius: 14px;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --shadow: 0 1px 2px rgba(29, 36, 51, .06), 0 8px 24px rgba(29, 36, 51, .06);
+  --topbar: 64px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar) + 16px); }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--bg);
+}
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--c) 70%, white); outline-offset: 2px; border-radius: 6px; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: #fff; padding: .5rem 1rem; border-radius: 8px; z-index: 100; }
+.skip:focus { left: 8px; }
+
+.ico { display: inline-flex; width: 1.25em; height: 1.25em; flex: none; }
+.ico svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Barre du haut ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 30;
+  height: var(--topbar);
+  display: flex; align-items: center; gap: 1rem;
+  padding: 0 1.25rem;
+  background: rgba(250, 248, 244, .92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: .65rem; text-decoration: none; font-family: var(--serif); font-weight: 700; font-size: 1.15rem; white-space: nowrap; }
+.brand-mark {
+  display: grid; place-items: center; width: 36px; height: 36px;
+  background: var(--brand); color: #fff; border-radius: 10px;
+  font-size: 1.3rem; font-weight: 700;
+}
+.burger { display: none; width: 40px; height: 40px; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; cursor: pointer; place-items: center; }
+.burger svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+
+.search { position: relative; margin-left: auto; width: min(420px, 48vw); }
+.search input {
+  width: 100%; height: 42px; padding: 0 1rem 0 2.6rem;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+  font: inherit; font-size: .95rem; color: var(--ink);
+}
+.search input:focus { outline: 3px solid color-mix(in srgb, var(--brand) 40%, white); border-color: var(--brand); }
+.search-icon { position: absolute; left: .9rem; top: 50%; transform: translateY(-50%); color: var(--muted); display: inline-flex; width: 1.2rem; height: 1.2rem; }
+.search-icon svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+
+/* ---------- Mise en page ---------- */
+.shell { display: grid; grid-template-columns: 290px minmax(0, 1fr); max-width: 1320px; margin: 0 auto; }
+main { padding: 2rem clamp(1rem, 3vw, 3rem) 4rem; min-width: 0; outline: none; }
+
+.sidebar {
+  position: sticky; top: var(--topbar); align-self: start;
+  height: calc(100vh - var(--topbar)); overflow-y: auto;
+  padding: 1.25rem 1rem 2rem 1.25rem;
+  border-right: 1px solid var(--line);
+}
+.side-home { display: block; padding: .5rem .75rem; border-radius: 10px; text-decoration: none; font-weight: 600; margin-bottom: .5rem; }
+.side-home:hover, .side-home[aria-current] { background: color-mix(in srgb, var(--brand) 10%, white); }
+.side-group { margin: 1.1rem 0 .3rem .75rem; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.side-list { list-style: none; margin: 0; padding: 0; }
+.side-link {
+  display: flex; align-items: center; gap: .65rem;
+  padding: .45rem .75rem; border-radius: 10px; text-decoration: none; font-size: .95rem;
+  border-left: 3px solid transparent;
+}
+.side-link:hover { background: rgba(29, 36, 51, .05); }
+.side-link[aria-current="page"] { background: color-mix(in srgb, var(--c) 10%, white); border-left-color: var(--c); font-weight: 600; }
+.side-num {
+  display: grid; place-items: center; flex: none;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--c); color: #fff; font-size: .75rem; font-weight: 700;
+}
+.side-sub { list-style: none; margin: .1rem 0 .4rem 2.35rem; padding: 0 0 0 .6rem; border-left: 1px solid var(--line); }
+.side-sub a { display: block; padding: .25rem .6rem; font-size: .88rem; color: var(--muted); text-decoration: none; border-radius: 8px; }
+.side-sub a:hover { color: var(--ink); background: rgba(29, 36, 51, .05); }
+.side-sub a[aria-current="page"] { color: var(--c); font-weight: 600; }
+
+.scrim { display: none; }
+
+/* ---------- Accueil ---------- */
+.hero { padding: 1.5rem 0 1rem; max-width: 760px; }
+.eyebrow { margin: 0 0 .5rem; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); font-weight: 700; }
+.hero h1 { font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.1; margin: 0 0 1rem; letter-spacing: -.02em; }
+.lead { font-size: 1.15rem; color: var(--muted); margin: 0 0 1.5rem; }
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .7rem 1.2rem; border-radius: 999px; text-decoration: none; font-weight: 600;
+  background: var(--brand); color: #fff; border: 1px solid var(--brand);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+
+.legend { display: flex; flex-wrap: wrap; gap: .75rem; margin: 2rem 0 .5rem; padding: 0; list-style: none; }
+.legend li { display: flex; align-items: center; gap: .6rem; padding: .55rem .9rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; font-size: .92rem; }
+.legend .ico { color: var(--brand); }
+.legend b { display: block; line-height: 1.2; }
+.legend span.t { color: var(--muted); font-size: .85rem; }
+
+.group-title { font-family: var(--serif); font-size: 1.35rem; margin: 2.5rem 0 1rem; display: flex; align-items: center; gap: .75rem; }
+.group-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1rem; }
+.tile {
+  position: relative; display: flex; flex-direction: column; gap: .5rem;
+  padding: 1.25rem 1.25rem 1rem; text-decoration: none;
+  background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--c);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.tile:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(29,36,51,.08), 0 14px 30px rgba(29,36,51,.12); }
+.tile-num { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--c); color: #fff; font-weight: 700; }
+.tile h3 { margin: .25rem 0 0; font-family: var(--serif); font-size: 1.15rem; line-height: 1.25; }
+.tile p { margin: 0; color: var(--muted); font-size: .92rem; flex: 1; }
+.tile .go { align-self: flex-end; color: var(--c); display: inline-flex; width: 1.4rem; height: 1.4rem; transition: transform .18s ease; }
+.tile:hover .go { transform: translateX(4px); }
+.tile .go svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Page d'une rubrique ---------- */
+.crumbs { font-size: .88rem; color: var(--muted); margin-bottom: 1rem; }
+.crumbs a { color: var(--muted); }
+.crumbs a:hover { color: var(--ink); }
+.crumbs span[aria-hidden] { margin: 0 .35rem; }
+
+.sec-head {
+  display: flex; gap: 1.1rem; align-items: flex-start;
+  padding: 1.5rem 1.5rem; margin-bottom: 1.5rem;
+  background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--c);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.sec-num { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; background: var(--c); color: #fff; font-size: 1.25rem; font-weight: 700; }
+.sec-head h1 { margin: 0 0 .25rem; font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.15; }
+.sec-head p { margin: 0; color: var(--muted); }
+
+.tabs { display: flex; gap: .25rem; overflow-x: auto; margin: 0 0 1.25rem; padding-bottom: 2px; border-bottom: 1px solid var(--line); }
+.tabs a {
+  padding: .65rem 1rem; text-decoration: none; white-space: nowrap; font-weight: 600; color: var(--muted);
+  border-bottom: 3px solid transparent; margin-bottom: -1px; border-radius: 8px 8px 0 0;
+}
+.tabs a:hover { color: var(--ink); background: rgba(29, 36, 51, .04); }
+.tabs a[aria-current="page"] { color: var(--c); border-bottom-color: var(--c); }
+.tabs.sub { border-bottom: none; gap: .5rem; }
+.tabs.sub a { border: 1px solid var(--line); border-radius: 999px; padding: .4rem .9rem; margin: 0; background: var(--surface); font-size: .92rem; }
+.tabs.sub a[aria-current="page"] { background: var(--c); color: #fff; border-color: var(--c); }
+
+.panel { animation: fade .25s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; align-items: start; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.card > header { display: flex; align-items: center; gap: .6rem; padding: .9rem 1.1rem; background: color-mix(in srgb, var(--c) 7%, white); border-bottom: 1px solid var(--line); }
+.card > header .ico { color: var(--c); }
+.card h3 { margin: 0; font-size: 1.05rem; flex: 1; }
+.count { background: var(--c); color: #fff; font-size: .75rem; font-weight: 700; border-radius: 999px; padding: .1rem .55rem; }
+.empty { margin: 0; padding: 1.25rem 1.1rem; color: var(--muted); font-size: .92rem; font-style: italic; border: 2px dashed var(--line); border-radius: 10px; margin: 1rem; }
+
+.items { list-style: none; margin: 0; padding: .4rem; }
+.item { border-radius: 10px; }
+.item-link, .item-pending {
+  display: flex; align-items: center; gap: .6rem; width: 100%;
+  padding: .65rem .7rem; border-radius: 10px; text-decoration: none; text-align: left;
+  background: none; border: none; cursor: pointer;
+}
+.item-link:hover { background: color-mix(in srgb, var(--c) 8%, white); }
+.item-link .ico { color: var(--c); }
+.item-link .grow, .item-pending .grow { flex: 1; min-width: 0; }
+.item-link small, .item-pending small { display: block; color: var(--muted); font-size: .82rem; }
+.item-pending { cursor: default; color: var(--muted); }
+.item-pending .ico { color: var(--line); }
+.badge { font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; color: var(--muted); background: #f1ede4; border-radius: 999px; padding: .15rem .55rem; }
+
+.embed { padding: .25rem .7rem .9rem; }
+.embed .frame { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; }
+.embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.embed a { display: inline-block; margin-top: .4rem; font-size: .85rem; color: var(--muted); }
+
+.placeholder { padding: 2.5rem 1.5rem; text-align: center; color: var(--muted); border: 2px dashed var(--line); border-radius: var(--radius); background: rgba(255,255,255,.5); }
+.placeholder b { display: block; font-family: var(--serif); font-size: 1.2rem; color: var(--ink); margin-bottom: .25rem; }
+
+.pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap; }
+.pager a { flex: 1 1 240px; max-width: 360px; text-decoration: none; padding: .9rem 1.1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); transition: border-color .15s, transform .15s; }
+.pager a:hover { border-color: var(--c); transform: translateY(-2px); }
+.pager small { color: var(--muted); display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
+.pager a.next { text-align: right; margin-left: auto; }
+.pager b { font-family: var(--serif); }
+
+/* ---------- Recherche ---------- */
+.results h1 { font-family: var(--serif); font-size: 1.7rem; margin: 0 0 .25rem; }
+.results .meta { color: var(--muted); margin: 0 0 1.25rem; }
+.result { list-style: none; }
+.result a { display: block; padding: .9rem 1.1rem; margin-bottom: .6rem; text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 12px; }
+.result a:hover { box-shadow: var(--shadow); }
+.result b { display: block; }
+.result small { color: var(--muted); }
+.results ul { padding: 0; margin: 0; }
+mark { background: #fde9a8; color: inherit; border-radius: 3px; padding: 0 .1em; }
+
+.footer { text-align: center; padding: 2rem 1rem 3rem; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 900px) {
+  .shell { grid-template-columns: 1fr; }
+  .burger { display: grid; }
+  .brand-name { display: none; }
+  .search { width: auto; flex: 1; margin-left: 0; }
+  .sidebar {
+    position: fixed; top: var(--topbar); left: 0; bottom: 0; width: min(320px, 86vw); height: auto;
+    background: var(--bg); z-index: 40; transform: translateX(-102%); transition: transform .22s ease;
+    box-shadow: 8px 0 30px rgba(0, 0, 0, .15);
+  }
+  body.nav-open .sidebar { transform: none; }
+  body.nav-open .scrim { display: block; position: fixed; inset: var(--topbar) 0 0 0; background: rgba(20, 24, 33, .4); z-index: 35; }
+  .sec-head { padding: 1.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- Sous-groupes dans les cartes ---------- */
+.item-group { margin: .25rem 0 .5rem; }
+.group-head { display: flex; align-items: center; gap: .55rem; padding: .55rem .7rem .3rem; font-weight: 700; font-size: .92rem; color: var(--ink); }
+.group-head .ico { color: var(--c); }
+.group-count { font-size: .72rem; font-weight: 700; color: var(--muted); background: #f1ede4; border-radius: 999px; padding: .05rem .5rem; }
+.items.nested { margin: 0 0 0 1.35rem; padding: 0 0 0 .4rem; border-left: 2px solid color-mix(in srgb, var(--c) 25%, white); }
+
+/* ---------- Codes : onglets, cartes, ressources ---------- */
+.tab-letter {
+  display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; margin-right: .55rem;
+  border-radius: 6px; background: #ebe6da; color: var(--muted); font-size: .8rem; font-weight: 700;
+}
+.tabs a[aria-current="page"] .tab-letter { background: var(--c); color: #fff; }
+.tabs.sub .tab-letter { display: none; }
+
+.side-letter { display: inline-block; min-width: 1.1rem; margin-right: .4rem; font-weight: 700; color: var(--c); }
+.card-title { flex: 1; min-width: 0; }
+.card-title h3 { flex: none; }
+.code, .code-chip {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .78rem; font-weight: 600;
+}
+.card-title .code { display: block; color: var(--muted); margin-top: .1rem; }
+.code-chip {
+  display: inline-block; padding: .1rem .5rem; margin-right: .55rem; border-radius: 6px;
+  background: color-mix(in srgb, var(--c) 12%, white); color: var(--c); text-decoration: none; white-space: nowrap;
+}
+.num {
+  display: inline-block; min-width: 1.6rem; margin-right: .35rem; color: var(--c); font-variant-numeric: tabular-nums;
+  font-size: .8rem; font-weight: 700;
+}
+.sec-code { margin: 0 0 .15rem !important; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--c) !important; }
+
+.card.flash { animation: flash 2.6s ease; }
+.card:focus { outline: none; }
+@keyframes flash {
+  0%, 55% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 55%, white), var(--shadow); }
+  100% { box-shadow: var(--shadow); }
+}
+
+/* ---------- Renvoi vers une autre rubrique ---------- */
+.renvoi {
+  display: flex; align-items: center; gap: .9rem; margin-bottom: 1.1rem; padding: .85rem 1.1rem;
+  text-decoration: none; border-radius: var(--radius);
+  background: color-mix(in srgb, var(--c) 8%, white); border: 1px solid color-mix(in srgb, var(--c) 25%, white);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.renvoi:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+.renvoi > .ico { color: var(--c); width: 1.6rem; height: 1.6rem; }
+.renvoi-text { flex: 1; font-size: .94rem; }
+.renvoi-go { display: inline-flex; align-items: center; gap: .4rem; font-weight: 700; color: var(--c); white-space: nowrap; }
+
+/* ---------- Accueil : repères et boutons ---------- */
+.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line); cursor: pointer; font: inherit; font-weight: 600; }
+.howto { margin: 1.5rem 0 0; padding: 1.25rem 1.5rem; max-width: 760px; background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--brand); border-radius: var(--radius); box-shadow: var(--shadow); }
+.howto h2 { margin: 0 0 .5rem; font-family: var(--serif); font-size: 1.2rem; }
+.howto p { margin: .4rem 0; }
+.howto .code-chip { --c: var(--brand); font-size: .9rem; }
+.howto .tip { color: var(--muted); font-size: .92rem; }
+kbd { font: inherit; font-size: .82rem; padding: .05rem .4rem; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; background: #fff; }
+
+.result-go a { background: color-mix(in srgb, var(--brand) 8%, white); }
+
+/* ---------- Page Plan ---------- */
+.plan h1 { font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.4rem); margin: 0 0 .5rem; }
+.plan .lead { max-width: 720px; }
+.plan-sec { margin: 1.5rem 0; padding: 1rem 1.25rem; background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--c); border-radius: var(--radius); }
+.plan-sec h2 { margin: 0 0 .5rem; font-family: var(--serif); font-size: 1.2rem; }
+.plan-sec h2 a { display: flex; align-items: center; gap: .7rem; text-decoration: none; }
+.plan-list { list-style: none; margin: .25rem 0 0; padding: 0 0 0 1rem; }
+.plan-list .plan-list { border-left: 2px solid var(--line); margin-left: .4rem; padding-left: 1rem; }
+.plan-list a { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem; padding: .3rem .4rem; border-radius: 8px; text-decoration: none; }
+.plan-list a:hover { background: color-mix(in srgb, var(--c) 8%, white); }
+
+@media (max-width: 900px) {
+  .renvoi { flex-wrap: wrap; }
+  .renvoi-go { margin-left: 2.5rem; }
+}
+@media print {
+  .topbar, .sidebar, .scrim, .footer, .skip, .btn { display: none !important; }
+  .shell { display: block; }
+  body { background: #fff; }
+  .plan-sec { break-inside: avoid; box-shadow: none; }
+}
+
+/* ---------- Corrections d'affichage ---------- */
+.item-link .grow, .item-pending .grow, .group-head .grow { display: flex; align-items: baseline; gap: .45rem; }
+.grow .txt { flex: 1; min-width: 0; }
+.grow .num { flex: none; min-width: 1.7rem; margin: 0; }
+@media (max-width: 900px) {
+  .renvoi { flex-direction: column; align-items: flex-start; gap: .5rem; }
+  .renvoi-go { margin-left: 0; }
+}
+
+.card-plain{padding-top:6px}
+.card-plain .items{margin-top:0}
+.plan-note{margin:6px 0 0;color:var(--muted,#5b6472);font-size:.9rem}
+</style>
 </head>
 <body>
   <a class="skip" href="#app">Aller au contenu</a>
@@ -33,7 +366,1124 @@
 
   <noscript><p style="padding:2rem">Ce site nécessite JavaScript pour afficher son contenu.</p></noscript>
 
-  <script src="assets/content.js"></script>
-  <script src="assets/app.js"></script>
+  <script>/* ==========================================================================
+   CONTENU DU SITE : c'est le seul fichier à modifier pour compléter le site.
+
+   Structure d'une rubrique (« node ») :
+     titre     : le titre affiché
+     resume    : une phrase de présentation (rubriques principales)
+     enfants   : liste de sous-rubriques
+     type      : "outils" | "sites" | "videos" | "exercices"  -> transforme la rubrique en
+                 « carte » (Outils / Accès aux sites / Vidéos / Exercices) qui contient des items
+     items     : liste de ressources, dans une carte. Chaque item peut avoir :
+                   titre  (obligatoire)
+                   url    : lien externe
+                   video  : identifiant YouTube (ex. xKCHWGEHwVc) -> vidéo intégrée
+                   vimeo  : identifiant Vimeo (ex. 488855105)      -> vidéo intégrée
+                   debut  : (avec video ou vimeo) seconde de départ, ex. 29
+                   note   : petit texte d'explication
+                   items  : sous-liste -> l'item devient un groupe (ex. « Stradalex »)
+                 Un item sans url, video, vimeo ni items apparaît « à venir ».
+     items (sur un onglet ou une partie SANS carte) : liste de ressources affichée directement, numérotée 1, 2, 3…
+     renvoi    : bandeau qui renvoie vers une autre rubrique
+                 { texte: "...", chemin: ["id-section", "id-onglet"] }
+
+   NUMÉROTATION AUTOMATIQUE (rien à écrire ici, elle se calcule toute seule) :
+     partie  = chiffre (1, 2, 3…)            selon l'ordre des sections
+     onglet  = lettre majuscule (A, B, C…)   selon l'ordre des onglets
+     carte   = lettre minuscule (a, b, c…)   selon l'ordre des cartes dans l'onglet
+     ressource = numéro dans la carte (1, 2, 3…), ou 2.1, 2.2… dans un groupe
+   Exemple : « 4, C, c) » = Législation > Référencement > Exercices.
+   Attention : si vous changez l'ORDRE (ou le nombre) des sections, onglets ou cartes, les codes changent.
+   ========================================================================== */
+
+/* Renvoi de l'onglet « Recherche » de Législation */
+const RENVOI_TUTORIELS = {
+  texte: "Besoin d'aide pour utiliser Stradalex, Inview ou Lexnow ? Les tutoriels vidéo des plateformes de recherche juridique se trouvent dans « Sources du cours ».",
+  chemin: ["sources-du-cours", "tutoriels-videos"]
+};
+
+/* Renvoi de l'onglet « Recherche » de Jurisprudence et de Doctrine */
+const RENVOI_COMPLEMENT = {
+  texte: "Besoin d'un complément d'informations ? Les tutoriels vidéo réalisés par les éditeurs de plateformes de recherche juridique se trouvent dans « Sources du cours ».",
+  chemin: ["sources-du-cours", "tutoriels-videos"]
+};
+
+window.SITE = {
+  titre: "Méthodologie juridique",
+  surtitre: "Support de cours",
+  accroche:
+    "Identifier, rechercher, choisir et référencer ses sources juridiques : un parcours pas à pas, avec des outils, des vidéos et des exercices.",
+  pied: "Support de cours de méthodologie juridique",
+
+  /* Regroupement visuel des rubriques sur la page d'accueil */
+  groupes: [
+    { titre: "Premiers pas", sections: ["connaissances-juridiques-de-base", "identification-des-sources", "fonctionnement-de-la-bibliotheque"] },
+    { titre: "Les trois grandes sources", sections: ["legislation", "jurisprudence", "doctrine", "questions-transversales-les-3-sources"] },
+    { titre: "Aller plus loin", sections: ["choix-des-sources", "redaction-d-une-etude-juridique", "sources-du-cours"] }
+  ],
+
+  sections: [
+    /* ------------------------------------------------------------------ 1 */
+    {
+      titre: "Connaissances juridiques de base",
+      couleur: "#0f766e",
+      resume: "Branches du droit, institutions et vocabulaire : le socle pour comprendre ce que l'on lit.",
+      enfants: [
+        {
+          type: "outils",
+          titre: "Outils",
+          items: [
+            { titre: "Branches du droit" },
+            { titre: "Structure institutionnelle" },
+            { titre: "Vocabulaire", url: "https://www.vocabulairepolitique.be/", note: "Vocabulaire politique et juridique" }
+          ]
+        },
+        {
+          type: "videos",
+          titre: "Vidéos",
+          items: [{ titre: "Le fédéralisme expliqué par Infor jeune", video: "i-JCgQEpWzc" }]
+        },
+        {
+          type: "exercices",
+          titre: "Exercices",
+          items: [{ titre: "Révise tes connaissances", url: "https://app.wooflash.com/join/ZCRMZI12?from=1" }]
+        }
+      ]
+    },
+
+    /* ------------------------------------------------------------------ 2 */
+    {
+      titre: "Identification des sources",
+      couleur: "#0f766e",
+      resume: "Reconnaître la nature d'un document juridique : législation, jurisprudence ou doctrine ?",
+      enfants: [
+        {
+          type: "outils",
+          titre: "Outils",
+          items: [
+            { titre: "Comprendre la nature des 3 sources et qualifier correctement un document", url: "https://view.genially.com/68da481a79de2ca8022b1942" },
+            { titre: "Discriminer les références des 3 sources (arbre décisionnel)", url: "https://www.mindomo.com/mindmap/ce7559c066cf426b867dcbaccaeee5ac" }
+          ]
+        },
+        { type: "videos", titre: "Vidéos" },
+        {
+          type: "exercices",
+          titre: "Exercices",
+          items: [
+            { titre: "Identifier une source à partir d'un document", url: "https://app.wooflash.com/join/7A41Q6B0?from=1" },
+            { titre: "Identifier une source à partir d'une référence", url: "https://app.wooflash.com/join/GN4MRZIW?from=1" }
+          ]
+        }
+      ]
+    },
+
+    /* ------------------------------------------------------------------ 3 */
+    {
+      titre: "Fonctionnement de la bibliothèque",
+      couleur: "#0f766e",
+      resume: "S'orienter en bibliothèque : organisation, classement décimal universel et catalogue.",
+      enfants: [
+        {
+          type: "outils",
+          titre: "Outils",
+          items: [
+            { titre: "Organisation" },
+            {
+              titre: "Classement décimal universel",
+              items: [{ titre: "Consulter l'arborescence CDU", url: "https://udcsummary.info/php/index.php?tag=0&lang=fr" }]
+            },
+            {
+              titre: "Catalogue",
+              items: [
+                { titre: "Vers le catalogue de l'UMons", url: "https://research.ebsco.com/c/cuqfw4/search/advanced/filters?auth-callid=65480c54-fa2f-442b-9334-db3b1ae3173e&autocorrect=n" },
+                { titre: "Vers le catalogue alphabétique des revues du SPF Justice", url: "https://justice.belgium.be/sites/default/files/downloads/Bibliotheek/Catalogue%20des%20revues%20-%20Catalogus%20van%20de%20tijdschriften%202024.pdf" },
+                { titre: "Vers le catalogue des ouvrages du SPF Justice", url: "https://search-biblio.just.fgov.be/cgi-search/recherche.pl?lg=fr&rech=JUS" }
+              ]
+            }
+          ]
+        },
+        {
+          type: "videos",
+          titre: "Vidéos",
+          items: [
+            { titre: "Catalogue de la bibliothèque du SPF Justice", video: "UKdkzZLlA0U" },
+            { titre: "Catalogue de la bibliothèque de l'UMons", video: "qXJDobrg4j8" },
+            { titre: "Organisation de la bibliothèque de l'UMons", video: "4IekiQbXNRE" },
+            { titre: "Organisation de la bibliothèque des Cours de justice à Mons", video: "iQcSuS_KoIk" }
+          ]
+        },
+        { type: "exercices", titre: "Exercices" }
+      ]
+    },
+
+    /* ------------------------------------------------------------------ 4 */
+    {
+      titre: "Législation",
+      couleur: "#2c5aa0",
+      resume: "Comprendre les textes normatifs, les retrouver et les référencer correctement.",
+      enfants: [
+        {
+          titre: "Notions",
+          enfants: [
+            {
+              type: "outils",
+              titre: "Outils",
+              items: [
+                { titre: "Les différentes formes de normes classées par pouvoirs et par compétences (avec exemples)", url: "https://view.genially.com/66685aac5966c200132b845b" },
+                { titre: "Les différentes formes de travaux préparatoires classés par pouvoirs et par compétences (avec exemples)", url: "https://view.genially.com/66faaab8ac2ea09b6263526e" }
+              ]
+            },
+            {
+              type: "exercices",
+              titre: "Exercices",
+              items: [
+                { titre: "Exercices sur les notions de législation", url: "https://app.wooflash.com/join/HGHLZ2ZV?from=1" }
+              ]
+            }
+          ]
+        },
+        {
+          titre: "Recherche",
+          renvoi: RENVOI_TUTORIELS,
+          enfants: [
+            {
+              type: "outils",
+              titre: "Outils",
+              items: [
+                { titre: "Où trouver les normes ?", url: "https://view.genially.com/66d9d21a0e26858a4319e564" },
+                { titre: "Où trouver les travaux préparatoires ?", url: "https://view.genially.com/66d9d32c1a4b6e82805ca7c4" },
+                { titre: "Législation de l'UE", url: "https://view.genially.com/6b116efcadff4fba0c8e8f02" }
+              ]
+            },
+            {
+              type: "sites",
+              titre: "Accès aux sites",
+              items: [
+                { titre: "Belgiquelex", url: "https://belgiquelex.be/fr/" },
+                { titre: "Eurlex", url: "https://eur-lex.europa.eu/homepage.html?locale=fr" }
+              ]
+            },
+            {
+              type: "videos",
+              titre: "Vidéos",
+              items: [
+                {
+                  titre: "Belgiquelex",
+                  items: [{ titre: "Moniteur belge et Justel", video: "hsOyJzZgNz0" }]
+                },
+                {
+                  titre: "Stradalex",
+                  items: [
+                    { titre: "Rechercher une norme", video: "ljwJ3ohRkFU" },
+                    { titre: "Recherche de travaux préparatoires", video: "v_7Bp6H0nx8" },
+                    { titre: "Prendre connaissance des modifications d'un texte législatif dans Stradalex", video: "KN_A71H7JKI" }
+                  ]
+                },
+                { titre: "Inview", items: [] },
+                {
+                  titre: "Eurlex",
+                  items: [
+                    { titre: "Recherche textuelle", video: "8ZS8NW708v4" },
+                    { titre: "Recherche avec le répertoire Eurovox", video: "TaPQHNh8GPQ" },
+                    { titre: "Recherche avec le répertoire Actes juridiques", video: "RgOjstoI_4g" }
+                  ]
+                }
+              ]
+            },
+            { type: "exercices", titre: "Exercices" }
+          ]
+        },
+        {
+          titre: "Référencement",
+          enfants: [
+            {
+              type: "outils",
+              titre: "Outils",
+              items: [
+                { titre: "Les références aux normes classées par pouvoirs et par compétences (avec exemples)", url: "https://view.genially.com/66fa9693bccc2ee26be09cd8" },
+                { titre: "Les références aux travaux préparatoires classés par pouvoirs et par compétences (avec exemples)", url: "https://view.genially.com/66fab29511b0774f9f3db885" },
+                { titre: "Vers Memetodo", url: "https://ilemineur-prog.github.io/assistant-legislation/", note: "Assistant de référencement de la législation" }
+              ]
+            },
+            { type: "videos", titre: "Vidéos" },
+            {
+              type: "exercices",
+              titre: "Exercices",
+              items: [
+                { titre: "Exercices sur le référencement de la législation", url: "https://app.wooflash.com/join/ZNXB84IB?from=1" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+
+    /* ------------------------------------------------------------------ 5 */
+    {
+      titre: "Jurisprudence",
+      couleur: "#9b2c4a",
+      resume: "Comprendre les décisions de justice, les retrouver et les référencer correctement.",
+      enfants: [
+        {
+          titre: "Généralités",
+          enfants: [
+            {
+              type: "outils",
+              titre: "Outils",
+              items: [
+                { titre: "Les différentes formes de jurisprudence par type de juridictions (avec exemples)", url: "https://view.genially.com/667ac4f436d8e20014454499" }
+              ]
+            },
+            { type: "exercices", titre: "Exercices" }
+          ]
+        },
+        {
+          titre: "Recherche",
+          renvoi: RENVOI_COMPLEMENT,
+          enfants: [
+            {
+              type: "outils",
+              titre: "Outils",
+              items: [
+                { titre: "Où trouver la jurisprudence ?", url: "https://view.genially.com/66d9ce870e26858a431718fa" },
+                { titre: "Quel éditeur édite quelle revue ?", url: "https://bib.kuleuven.be/rbib/collectie/juridische-databanken" },
+                { titre: "Recherche en utilisant les bases de données juridiques", url: "https://view.genially.com/6b12a5aa0434cc228e669a8e" },
+                { titre: "Accès aux anciennes revues non disponibles sur Inview, Stradalex et Lexnow", url: "https://bib.kuleuven.be/rbib/collectie/archieven/tijdschriften" },
+                { titre: "Recherche d'arrêts sur le site du Conseil d'État", url: "https://view.genially.com/6b12d8e52bff729fb9d6f1bd" },
+                { titre: "Recherche d'arrêts sur le site de la Cour constitutionnelle" },
+                { titre: "Recherche de jugements et arrêts sur Juportal" },
+                { titre: "Jurisprudence de l'UE", url: "https://view.genially.com/6b1171c95502072876e9f99b" }
+              ]
+            },
+            {
+              type: "sites",
+              titre: "Accès aux sites",
+              items: [
+                {
+                  titre: "Jurisprudence nationale",
+                  items: [
+                    {
+                      titre: "Conseil d'État",
+                      items: [
+                        { titre: "Catalogue complet des arrêts", url: "https://www.raadvst-consetat.be/fr/recherche/arrets/" },
+                        { titre: "Juridict", url: "https://www.raadvst-consetat.be/fr/banques-de-donnees/juridict" }
+                      ]
+                    },
+                    { titre: "Cour constitutionnelle", url: "https://fr.const-court.be/judgments" },
+                    { titre: "Juportal", url: "https://juportal.be/moteur/formulaire" }
+                  ]
+                },
+                {
+                  titre: "Jurisprudence européenne",
+                  items: [
+                    { titre: "Cour de Justice de l'Union européenne", url: "https://infocuria.curia.europa.eu/tabs/affair?lang=fr" },
+                    { titre: "Cour européenne des Droits de l'homme", url: "https://hudoc.echr.coe.int/fre#{%22documentcollectionid2%22:[%22GRANDCHAMBER%22,%22CHAMBER%22]}" }
+                  ]
+                }
+              ]
+            },
+            {
+              type: "videos",
+              titre: "Vidéos",
+              items: [
+                {
+                  titre: "Stradalex",
+                  items: [
+                    { titre: "Recherche de jurisprudence à partir d'un texte légal", video: "O97uak5GIyA" },
+                    { titre: "Rechercher des arrêts en annulation de la Cour constitutionnelle", video: "TgEI77ew20s" },
+                    { titre: "Utiliser la classification UTU (répertoire)", video: "hBLQsUUlAlw" },
+                    { titre: "Recherche à partir de mots clés", video: "rGaSHGTQQ70" },
+                    { titre: "Rechercher une ancienne revue non disponible sur Stradalex (KU Leuven)", video: "ZDAnd_Hh6bg" }
+                  ]
+                },
+                { titre: "Inview", items: [] },
+                {
+                  titre: "KU Leuven",
+                  items: [
+                    { titre: "Accès aux anciennes revues non disponibles sur Inview, Stradalex et Lexnow", video: "ZDAnd_Hh6bg" }
+                  ]
+                },
+                { titre: "Curia (jurisprudence de l'UE)", video: "55GgQzrNmR0" }
+              ]
+            },
+            { type: "exercices", titre: "Exercices" }
+          ]
+        },
+        {
+          titre: "Référencement",
+          enfants: [
+            {
+              type: "outils",
+              titre: "Outils",
+              items: [
+                { titre: "Les références à la jurisprudence (avec exemples)", url: "https://view.genially.com/67336df0afd32af6d8a9d071" },
+                { titre: "Jurisprudence de l'UE", url: "https://view.genially.com/660423e310747e001459c27d" },
+                { titre: "Vers Memetodo", url: "https://ilemineur-prog.github.io/assistant-jurisprudence/", note: "Assistant de référencement de la jurisprudence" }
+              ]
+            },
+            {
+              type: "videos",
+              titre: "Vidéos",
+              items: [
+                { titre: "Règles générales - partie 1", video: "i9MT1NCdUgw" },
+                { titre: "Règles générales - partie 2", video: "dVqdHlsm9oc" },
+                { titre: "Référencement des arrêts du Conseil d'État", video: "NmGti3933ek" },
+                { titre: "Référencement des arrêts de la Cour constitutionnelle", video: "sfauRoTtoAk" },
+                { titre: "Référencement des arrêts de la Cour de cassation", video: "tZ8pATHkQww" }
+              ]
+            },
+            { type: "exercices", titre: "Exercices" }
+          ]
+        }
+      ]
+    },
+
+    /* ------------------------------------------------------------------ 6 */
+    {
+      titre: "Doctrine",
+      couleur: "#8a5a0b",
+      resume: "Comprendre les écrits des auteurs, les retrouver et les référencer correctement.",
+      enfants: [
+        {
+          titre: "Notions",
+          enfants: [
+            { type: "outils", titre: "Outils", items: [{ titre: "Reconnaître les différentes formes de doctrine", url: "https://www.mindomo.com/mindmap/f7e9316da25043828225ceb085c3d957" }] },
+            { type: "exercices", titre: "Exercices", items: [{ titre: "Exercices sur les formes de doctrine", url: "https://app.wooflash.com/join/I4FWFQNX?from=1" }] }
+          ]
+        },
+        {
+          titre: "Recherche",
+          renvoi: RENVOI_COMPLEMENT,
+          enfants: [
+            {
+              type: "outils",
+              titre: "Outils",
+              items: [
+                {
+                  titre: "KU Leuven",
+                  items: [
+                    { titre: "Accès aux anciennes revues non disponibles sur Inview, Stradalex et Lexnow", url: "https://bib.kuleuven.be/rbib/collectie/archieven/tijdschriften" },
+                    { titre: "Accès aux anciens ouvrages non disponibles sur Inview, Stradalex et Lexnow", url: "https://bib.kuleuven.be/rbib/collectie/archieven/boeken/juridische-klassiekers" }
+                  ]
+                }
+              ]
+            },
+            {
+              type: "videos",
+              titre: "Vidéos",
+              items: [
+                {
+                  titre: "Stradalex",
+                  items: [
+                    { titre: "Recherche dans les revues à partir d'un thème", video: "1xGUgKASiLc" },
+                    { titre: "Recherche dans les livres (ouvrages) à partir d'un thème", video: "Rm_75Y1hHuM" },
+                    { titre: "Recherche à partir de mots clés", video: "_hY5oJksNbs" },
+                    { titre: "Utiliser la classification UTU (répertoire)", video: "hBLQsUUlAlw" },
+                    { titre: "Recherche d'un ouvrage à partir d'une référence", video: "rA2LF9QSyoU" }
+                  ]
+                },
+                {
+                  titre: "Inview",
+                  items: [
+                    { titre: "Rechercher une ancienne revue non disponible sur Inview (KU Leuven)", video: "ZDAnd_Hh6bg" }
+                  ]
+                },
+                {
+                  titre: "KU Leuven",
+                  items: [
+                    { titre: "Accès aux anciennes revues non disponibles sur Inview, Stradalex et Lexnow", video: "ZDAnd_Hh6bg" }
+                  ]
+                }
+              ]
+            },
+            {
+              type: "exercices",
+              titre: "Exercices",
+              items: [
+                {
+                  titre: "KU Leuven",
+                  items: [{ titre: "Accès aux anciennes revues non disponibles sur Inview, Stradalex et Lexnow" }]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          titre: "Référencement",
+          enfants: [
+            {
+              type: "outils",
+              titre: "Outils",
+              items: [
+                { titre: "Reconnaître les différentes formes de doctrine pour les référencer", url: "https://www.mindomo.com/mindmap/f7e9316da25043828225ceb085c3d957" },
+                { titre: "Vers Memetodo", url: "https://ilemineur-prog.github.io/assistant-doctrine/", note: "Assistant de référencement de la doctrine" }
+              ]
+            },
+            {
+              type: "videos",
+              titre: "Vidéos",
+              items: [
+                { titre: "Identifier les formes de doctrine", video: "zE0OdFzJCdE", debut: 29 },
+                { titre: "Déterminer la date d'édition d'une source", video: "tPXFkOmRyTg" },
+                { titre: "Règles générales du référencement", video: "XyFBGTKcrcs" },
+                { titre: "Référence à un article dans une revue", video: "HGBk7X9PN74" },
+                { titre: "Référence à un commentaire de jurisprudence dans une revue", video: "6RMOc1BEzzg" },
+                { titre: "Référence à un ouvrage simple", video: "rdrA5UFVuMU" },
+                { titre: "Référence à un ouvrage collectif", video: "wBsz2gYISII" },
+                { titre: "Référence à un article sur internet", video: "UbLV1AYvyRw" }
+              ]
+            },
+            {
+              type: "exercices",
+              titre: "Exercices",
+              items: [
+                { titre: "Lire", url: "https://app.wooflash.com/join/91UBJIH5?from=1" },
+                { titre: "Référencer", url: "https://app.wooflash.com/join/M6FKNMDF?from=1" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+
+        /* ------------------------------------------------------------------ 7 */
+    {
+      titre: "Questions transversales (les 3 sources)",
+      couleur: "#475569",
+      resume: "Ce qui vaut pour les trois sources à la fois : rédiger une bibliographie et référencer toutes les sources.",
+      enfants: [
+        {
+          type: "outils",
+          titre: "Outils",
+          items: [{ titre: "Rédiger une bibliographie", url: "https://www.mindomo.com/mindmap/5f3660eccd2f4e12a4e3b33a8873ed50" }]
+        },
+        {
+          type: "exercices",
+          titre: "Exercices",
+          items: [
+            { titre: "Rédiger une bibliographie", url: "https://app.wooflash.com/join/ZO9JPFJ5?from=1" },
+            { titre: "Référencement toutes sources", url: "https://app.wooflash.com/join/HHND7FCG?from=1" }
+          ]
+        }
+      ]
+    },
+
+/* ------------------------------------------------------------------ 8 */
+    {
+      titre: "Choix des sources",
+      couleur: "#5b4b8a",
+      resume: "Évaluer la fiabilité et la pertinence d'une source, y compris face à l'IA.",
+      items: [
+        { titre: "Vérifier la fiabilité d'un site internet", url: "https://view.genially.com/69c50387249ae028f2c45c9f" },
+        { titre: "Éviter le plagiat", url: "https://view.genially.com/67e3b34a553c8ac6d9888d12" },
+        { titre: "Usage de l'IA" }
+      ]
+    },
+
+    /* ------------------------------------------------------------------ 9 */
+    {
+      titre: "Rédaction d'une étude juridique",
+      couleur: "#5b4b8a",
+      resume: "Mettre en forme ses recherches dans une étude juridique.",
+      items: [
+        { titre: "WILLEMS, G., WATTIER, S., CECI, E., SPITAELS, M. et TOUSSAINT, A., Leçons de méthodologie juridique, 3e éd., Bruxelles, Larcier-Intersentia, 2024, p. 271-295", url: "https://www.stradalex.com/fr/sl_mono/toc/IT0010091/doc/IT0010091_013" }
+      ]
+    },
+
+    /* ------------------------------------------------------------------ 10 */
+    {
+      titre: "Sources du cours",
+      couleur: "#5b4b8a",
+      resume: "Livres, revues et tutoriels vidéo des plateformes de recherche juridique (Stradalex, Inview, Lexnow).",
+      enfants: [
+        {
+          titre: "Livres, revues",
+          items: [
+            { titre: "BENSOUSSAN, A., ChatGPT dans le monde du droit, Bruxelles, Bruylant, 2024.", url: "https://www.stradalex.com/fr/sl_mono/toc/CHATGPT/doc/CHATGPT_001" },
+            { titre: "DE THEUX, A., KOVALOVSZKY, I. et BERNARD N., Précis de Méthodologie juridique. Les sources documentaires du droit, Bruxelles, Presses universitaires Saint Louis, 1995.", url: "https://books.openedition.org/pusl/4061#anchor-resume" },
+            { titre: "LENOBLE-PINSON, M., Rédiger en droit, Bruxelles, Larcier, 2022.", url: "https://www.stradalex.com/fr/sl_mono/toc/REDDRO/doc/REDDRO_001" },
+            { titre: "NISSEN, C., DESSEILLES, F. et ZIANS, A., Méthodologie juridique, 6e éd., Bruxelles, Larcier, 2016.", url: "https://www.stradalex.com/fr/sl_mono/toc/METHJURI/doc/METHJURI_001" },
+            { titre: "STROWEL, A. et WERY, F., L'Intelligence Artificielle pour les juristes, Bruxelles, Larcier-Intersentia, 2025.", url: "https://www.stradalex.com/fr/sl_mono/toc/IT0013551/doc/IT0013551_001" },
+            { titre: "WILLEMS, G., WATTIER, S., CECI, E., SPITAELS, M. et TOUSSAINT, A., Leçons de méthodologie juridique, 3e éd., Bruxelles, Larcier-Intersentia, 2024, p. 271-295", url: "https://www.stradalex.com/fr/sl_mono/toc/IT0010091/doc/IT0010091_001" }
+          ]
+        },
+        {
+          titre: "Sites internet",
+          items: [
+            { titre: "Infosphère : de la préparation de la recherche à la rédaction du travail", url: "https://sites.uclouvain.be/infosphere/" }
+          ]
+        },
+        {
+          titre: "Tutoriels vidéos",
+          enfants: [
+            {
+              type: "videos",
+              titre: "Stradalex",
+              items: [
+                { titre: "Trouver son chemin sur Stradalex", vimeo: "488855105" },
+                { titre: "Chercher dans les livres et les revues", vimeo: "613447700" },
+                { titre: "Créer son espace de travail dans Stradalex", vimeo: "653663871" }
+              ]
+            },
+            {
+              type: "videos",
+              titre: "Inview",
+              items: [
+                { titre: "Se lancer avec Inview legal", video: "IkAJ-lkpu3M" },
+                { titre: "Créer son espace de travail dans Inview legal", video: "gtMaZLYLcOA" },
+                { titre: "S'orienter dans la législation", video: "NUUG78AVOs8" },
+                { titre: "Trouver rapidement le résultat souhaité", video: "toFHbCH5dsA" },
+                { titre: "Favoris, téléchargement et impression des résultats", video: "toFHbCH5dsA" },
+                { titre: "Rester informé des changements", video: "toFHbCH5dsA" },
+                { titre: "Tirer le meilleur parti d'Inview legal (webinaire de 50')", video: "ei3V6oHLzzI" }
+              ]
+            },
+            {
+              type: "videos",
+              titre: "Lexnow",
+              items: [
+                { titre: "Le moteur de recherche", video: "xKCHWGEHwVc" },
+                { titre: "La bibliothèque", video: "cfqIN1ClFO8" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+};
+</script>
+  <script>(() => {
+  "use strict";
+
+  const S = window.SITE;
+  const app = document.getElementById("app");
+  const sidebar = document.getElementById("sidebar");
+  const qInput = document.getElementById("q");
+
+  /* ---------- Petits utilitaires ---------- */
+  const ICONS = {
+    outils: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+    videos: '<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/>',
+    exercices: '<path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/><path d="M14 7l3 3"/>',
+    arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    external: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+    doc: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+    folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+    sites: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+    list: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+    print: '<path d="M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-2"/><path d="M7 14h10v6H7z"/>'
+  };
+  const TYPES = {
+    outils: { label: "Outils", vide: "Les outils seront ajoutés prochainement." },
+    sites: { label: "Accès aux sites", vide: "Les accès aux sites seront ajoutés prochainement." },
+    videos: { label: "Vidéos", vide: "Les vidéos seront ajoutées prochainement." },
+    exercices: { label: "Exercices", vide: "Les exercices seront ajoutés prochainement." }
+  };
+
+  function svg(name, cls) {
+    const s = document.createElement("span");
+    s.className = "ico" + (cls ? " " + cls : "");
+    s.setAttribute("aria-hidden", "true");
+    s.innerHTML = `<svg viewBox="0 0 24 24">${ICONS[name] || ""}</svg>`;
+    return s;
+  }
+
+  function append(node, kids) {
+    for (const k of kids.flat(Infinity)) {
+      if (k == null || k === false) continue;
+      node.append(k.nodeType ? k : document.createTextNode(String(k)));
+    }
+  }
+  function el(tag, attrs, ...kids) {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+      else if (v === true) n.setAttribute(k, "");
+      else n.setAttribute(k, v);
+    }
+    append(n, kids);
+    return n;
+  }
+
+  const norm = (s) => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const slug = (s) => norm(s).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  const hrefOf = (ids) => "#/" + ids.map(encodeURIComponent).join("/");
+
+  /* ---------- Préparation des données + numérotation ---------- */
+  const fmt = (parts) =>
+    parts.map((p, i) => (i === parts.length - 1 && /^[a-z]$/.test(p) ? p + ")" : p)).join(", ");
+
+  function prep(node) {
+    node.id = node.id || slug(node.titre);
+    (node.enfants || []).forEach(prep);
+  }
+
+  function numberItems(items, prefix) {
+    (items || []).forEach((it, i) => {
+      it.num = prefix + (i + 1);
+      if (it.items) numberItems(it.items, it.num + ".");
+    });
+  }
+
+  /* partie = chiffre ; onglet = lettre MAJUSCULE ; carte = lettre minuscule */
+  function assignCodes(node, parts) {
+    node.codeParts = parts;
+    node.code = fmt(parts);
+    if (!(node.enfants || []).length) numberItems(node.items, "");
+    const kids = node.enfants || [];
+    const tabs = kids.filter((k) => !k.type);
+    const typed = kids.filter((k) => k.type);
+    tabs.forEach((t, i) => {
+      t.lettre = String.fromCharCode(65 + i);
+      assignCodes(t, [...parts, t.lettre]);
+    });
+    typed.forEach((k, i) => {
+      k.lettre = String.fromCharCode(97 + i); // a, b, c… selon l'ordre des cartes
+      k.codeParts = [...parts, k.lettre];
+      k.code = fmt(k.codeParts);
+      numberItems(k.items, "");
+    });
+  }
+
+  S.sections.forEach((s, i) => {
+    s.num = i + 1;
+    prep(s);
+    assignCodes(s, [String(s.num)]);
+  });
+  const byId = (id) => S.sections.find((s) => s.id === id);
+  const nodeAt = (ids) => {
+    let n = byId(ids[0]);
+    for (const id of ids.slice(1)) n = ((n && n.enfants) || []).find((k) => k.id === id);
+    return n || null;
+  };
+
+  /* Transforme un code saisi (« 4 C c », « 4.C.c) », « 4Cc ») en adresse */
+  function resolveCode(raw) {
+    const s = String(raw).replace(/[\s.,·\-)]/g, "");
+    const m = s.match(/^(\d{1,2})([A-Za-z]{0,3})$/);
+    if (!m) return null;
+    const sec = S.sections[Number(m[1]) - 1];
+    if (!sec) return null;
+    let node = sec, focus = null;
+    const ids = [sec.id], trail = [sec.titre];
+    for (const ch of m[2]) {
+      const kids = node.enfants || [];
+      const tabs = kids.filter((k) => !k.type);
+      if (tabs.length) {
+        const t = tabs[ch.toUpperCase().charCodeAt(0) - 65];
+        if (!t) return null;
+        node = t; ids.push(t.id); trail.push(t.titre);
+      } else {
+        const c = kids.find((k) => k.type && k.lettre === ch.toLowerCase());
+        if (!c) return null;
+        focus = c; trail.push(c.titre);
+        break;
+      }
+    }
+    return {
+      hash: hrefOf(ids) + (focus ? "/" + focus.lettre : ""),
+      code: (focus || node).code,
+      label: trail.join(" › ")
+    };
+  }
+
+  document.title = S.titre;
+  document.getElementById("brand-name").textContent = S.titre;
+  document.getElementById("footer-text").textContent = S.pied || "";
+  document.getElementById("search-icon").innerHTML =
+    '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
+  document.getElementById("burger").innerHTML =
+    '<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+
+  /* ---------- Index de recherche ---------- */
+  const INDEX = [];
+  function indexNode(node, sec, trail, path) {
+    for (const it of (node.enfants || []).length ? [] : node.items || []) {
+      INDEX.push({ titre: it.titre, kind: "Ressource", crumbs: trail, href: hrefOf(path), c: sec.couleur, extra: it.note || "", code: `${node.code} n°${it.num}` });
+    }
+    for (const child of node.enfants || []) {
+      if (child.type) {
+        const href = hrefOf(path) + "/" + child.lettre;
+        INDEX.push({ titre: child.titre, kind: TYPES[child.type].label, crumbs: trail, href, c: sec.couleur, code: child.code });
+        const walkItems = (items, crumbs) => {
+          for (const it of items || []) {
+            INDEX.push({
+              titre: it.titre, kind: it.items ? "Groupe" : "Ressource", crumbs, href, c: sec.couleur,
+              extra: it.note || "", code: `${child.code} n°${it.num}`
+            });
+            if (it.items) walkItems(it.items, [...crumbs, it.titre]);
+          }
+        };
+        walkItems(child.items, [...trail, child.titre]);
+      } else {
+        const p = [...path, child.id];
+        INDEX.push({ titre: child.titre, kind: "Rubrique", crumbs: trail, href: hrefOf(p), c: sec.couleur, code: child.code });
+        indexNode(child, sec, [...trail, child.titre], p);
+      }
+    }
+  }
+  S.sections.forEach((sec) => {
+    INDEX.push({ titre: sec.titre, kind: "Section", crumbs: [], href: hrefOf([sec.id]), c: sec.couleur, extra: sec.resume, code: sec.code });
+    indexNode(sec, sec, [sec.titre], [sec.id]);
+  });
+
+  /* ---------- Menu latéral ---------- */
+  function renderSidebar(secId, tabId, onPlan) {
+    const nav = el("nav", {});
+    nav.append(el("a", { class: "side-home", href: "#/", "aria-current": !secId && !onPlan ? "page" : null }, "Accueil"));
+    nav.append(el("a", { class: "side-home", href: "#/plan", "aria-current": onPlan ? "page" : null }, "Plan et références"));
+    for (const g of S.groupes) {
+      nav.append(el("div", { class: "side-group" }, g.titre));
+      const ul = el("ul", { class: "side-list" });
+      for (const id of g.sections) {
+        const sec = byId(id);
+        if (!sec) continue;
+        const active = sec.id === secId;
+        const li = el("li", {},
+          el("a", { class: "side-link", style: `--c:${sec.couleur}`, href: hrefOf([sec.id]), "aria-current": active ? "page" : null },
+            el("span", { class: "side-num" }, sec.num), sec.titre));
+        const tabs = (sec.enfants || []).filter((c) => !c.type);
+        if (active && tabs.length) {
+          const known = tabs.some((t) => t.id === tabId);
+          const sub = el("ul", { class: "side-sub", style: `--c:${sec.couleur}` });
+          tabs.forEach((t, i) => {
+            const cur = known ? tabId === t.id : i === 0;
+            sub.append(el("li", {}, el("a", { href: hrefOf([sec.id, t.id]), "aria-current": cur ? "page" : null },
+              el("span", { class: "side-letter" }, t.lettre), t.titre)));
+          });
+          li.append(sub);
+        }
+        ul.append(li);
+      }
+      nav.append(ul);
+    }
+    sidebar.replaceChildren(nav);
+  }
+
+  /* ---------- Éléments de contenu ---------- */
+  function placeholder(titre, texte) {
+    return el("div", { class: "placeholder" }, el("b", {}, titre), texte || "Contenu à venir.");
+  }
+
+  function embedInfo(it) {
+    const start = it.debut ? Number(it.debut) : 0;
+    if (it.video) {
+      const id = encodeURIComponent(it.video);
+      return {
+        src: `https://www.youtube-nocookie.com/embed/${id}` + (start ? `?start=${start}` : ""),
+        page: `https://www.youtube.com/watch?v=${id}` + (start ? `&t=${start}s` : ""),
+        label: "YouTube"
+      };
+    }
+    const id = encodeURIComponent(it.vimeo);
+    return {
+      src: `https://player.vimeo.com/video/${id}` + (start ? `#t=${start}s` : ""),
+      page: `https://vimeo.com/${id}`,
+      label: "Vimeo"
+    };
+  }
+
+  const numTag = (it) => el("b", { class: "num" }, it.num);
+
+  function videoItem(it) {
+    const slot = el("div", { class: "embed", hidden: true });
+    const btn = el("button", { class: "item-link", type: "button", "aria-expanded": "false" },
+      svg("videos"), el("span", { class: "grow" }, numTag(it), el("span", { class: "txt" }, it.titre, it.note ? el("small", {}, it.note) : null)));
+    btn.addEventListener("click", () => {
+      const open = slot.hidden;
+      slot.hidden = !open;
+      btn.setAttribute("aria-expanded", String(open));
+      if (open) {
+        const info = embedInfo(it);
+        slot.replaceChildren(
+          el("div", { class: "frame" }, el("iframe", {
+            src: info.src, title: it.titre, loading: "lazy", allowfullscreen: true,
+            referrerpolicy: "strict-origin-when-cross-origin",
+            allow: "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+          })),
+          el("a", { href: info.page, target: "_blank", rel: "noopener" }, `Ouvrir sur ${info.label}`)
+        );
+      } else {
+        slot.replaceChildren(); // arrête la lecture
+      }
+    });
+    return el("li", { class: "item" }, btn, slot);
+  }
+
+  function countLeaves(items) {
+    let n = 0;
+    for (const it of items || []) n += it.items ? countLeaves(it.items) : (it.url || it.video || it.vimeo ? 1 : 0);
+    return n;
+  }
+
+  function groupItem(it) {
+    const kids = it.items || [];
+    if (!kids.length) {
+      return el("li", { class: "item" },
+        el("span", { class: "item-pending" }, svg("folder"),
+          el("span", { class: "grow" }, numTag(it), el("span", { class: "txt" }, it.titre)), el("span", { class: "badge" }, "à venir")));
+    }
+    return el("li", { class: "item item-group" },
+      el("div", { class: "group-head" }, svg("folder"), el("span", { class: "grow" }, numTag(it), el("span", { class: "txt" }, it.titre)),
+        countLeaves(kids) ? el("span", { class: "group-count" }, countLeaves(kids)) : null),
+      el("ul", { class: "items nested" }, kids.map(item)));
+  }
+
+  function item(it) {
+    if (it.items) return groupItem(it);
+    if (it.video || it.vimeo) return videoItem(it);
+    if (it.url) {
+      return el("li", { class: "item" },
+        el("a", { class: "item-link", href: it.url, target: "_blank", rel: "noopener" },
+          svg("external"), el("span", { class: "grow" }, numTag(it), el("span", { class: "txt" }, it.titre, it.note ? el("small", {}, it.note) : null))));
+    }
+    return el("li", { class: "item" },
+      el("span", { class: "item-pending" }, svg("clock"),
+        el("span", { class: "grow" }, numTag(it), el("span", { class: "txt" }, it.titre, it.note ? el("small", {}, it.note) : null)),
+        el("span", { class: "badge" }, "à venir")));
+  }
+
+  function card(node) {
+    const t = TYPES[node.type];
+    const items = node.items || [];
+    const n = countLeaves(items);
+    return el("section", { class: "card", "data-letter": node.lettre, tabindex: "-1" },
+      el("header", {}, svg(node.type),
+        el("div", { class: "card-title" },
+          el("h3", {}, `${node.lettre}) ${node.titre}`),
+          el("small", { class: "code", title: "Référence à donner aux étudiants" }, node.code)),
+        n ? el("span", { class: "count" }, n) : null),
+      items.length ? el("ul", { class: "items" }, items.map(item)) : el("p", { class: "empty" }, t.vide));
+  }
+
+  function renvoiBanner(r) {
+    const target = nodeAt(r.chemin);
+    return el("a", { class: "renvoi", href: hrefOf(r.chemin) },
+      svg("compass"),
+      el("span", { class: "renvoi-text" }, r.texte),
+      el("span", { class: "renvoi-go" }, target ? `Voir ${target.code}` : "Voir", svg("arrow")));
+  }
+
+  /* Affiche les enfants d'une rubrique : cartes (typées) + onglets (non typées) */
+  let focusLetter = null;
+  function renderChildren(node, basePath, rest, depth) {
+    const kids = node.enfants || [];
+    const frag = document.createDocumentFragment();
+    if (node.renvoi) frag.append(renvoiBanner(node.renvoi));
+    if (!kids.length && (node.items || []).length) {
+      frag.append(el("div", { class: "cards" },
+        el("section", { class: "card card-plain" }, el("ul", { class: "items" }, node.items.map(item)))));
+      return frag;
+    }
+    if (!kids.length) {
+      frag.append(placeholder(node.titre, "Cette rubrique sera complétée prochainement."));
+      return frag;
+    }
+    const typed = kids.filter((k) => k.type);
+    const tabs = kids.filter((k) => !k.type);
+    if (!tabs.length && rest[0]) focusLetter = rest[0].toLowerCase();
+
+    if (tabs.length) {
+      const cur = tabs.find((t) => t.id === rest[0]) || tabs[0];
+      const nav = el("nav", { class: "tabs" + (depth > 0 ? " sub" : ""), "aria-label": "Rubriques" },
+        tabs.map((t) => el("a", { href: hrefOf([...basePath, t.id]), "aria-current": t === cur ? "page" : null },
+          el("span", { class: "tab-letter" }, t.lettre), t.titre)));
+      frag.append(nav, el("div", { class: "panel" }, renderChildren(cur, [...basePath, cur.id], rest.slice(1), depth + 1)));
+    }
+    if (typed.length) frag.append(el("div", { class: "cards" }, typed.map(card)));
+    return frag;
+  }
+
+  /* ---------- Vues ---------- */
+  function homeView() {
+    renderSidebar(null);
+    document.title = S.titre;
+    const first = S.sections[0];
+    const ex = resolveCode("4Cc");
+    const view = el("div", {},
+      el("section", { class: "hero" },
+        el("p", { class: "eyebrow" }, S.surtitre),
+        el("h1", {}, S.titre),
+        el("p", { class: "lead" }, S.accroche),
+        el("div", { class: "hero-actions" },
+          el("a", { class: "btn", href: hrefOf([first.id]) }, "Commencer le parcours", svg("arrow")),
+          el("a", { class: "btn btn-ghost", href: "#/plan" }, svg("list"), "Plan et références"))),
+      el("ul", { class: "legend" },
+        el("li", {}, svg("outils"), el("div", {}, el("b", {}, "Outils"), el("span", { class: "t" }, "fiches, modèles, sites utiles"))),
+        el("li", {}, svg("videos"), el("div", {}, el("b", {}, "Vidéos"), el("span", { class: "t" }, "tutoriels pas à pas"))),
+        el("li", {}, svg("exercices"), el("div", {}, el("b", {}, "Exercices"), el("span", { class: "t" }, "pour s'entraîner")))),
+      ex ? el("aside", { class: "howto" },
+        el("h2", {}, "Comment retrouver une ressource ?"),
+        el("p", {}, "Chaque ressource a une adresse en trois niveaux : la ", el("b", {}, "partie"), " (chiffre), l'", el("b", {}, "onglet"),
+          " (lettre majuscule) et la ", el("b", {}, "carte"), " (lettre minuscule)."),
+        el("p", {}, "Exemple : ", el("a", { class: "code-chip", href: ex.hash }, ex.code), " = ", ex.label, "."),
+        el("p", { class: "tip" }, "Astuce : tapez un code dans la recherche (ex. ", el("kbd", {}, "4 C c"), ") puis ", el("kbd", {}, "Entrée"), " pour y aller directement.")) : null);
+    for (const g of S.groupes) {
+      view.append(el("h2", { class: "group-title" }, g.titre));
+      view.append(el("div", { class: "tiles" }, g.sections.map(byId).filter(Boolean).map((sec) =>
+        el("a", { class: "tile", style: `--c:${sec.couleur}`, href: hrefOf([sec.id]) },
+          el("span", { class: "tile-num" }, sec.num),
+          el("h3", {}, sec.titre),
+          el("p", {}, sec.resume || ""),
+          svg("arrow", "go")))));
+    }
+    app.replaceChildren(view);
+  }
+
+  function sectionView(sec, rest) {
+    focusLetter = null;
+    renderSidebar(sec.id, rest[0]);
+    const tabs = (sec.enfants || []).filter((c) => !c.type);
+    const tab = tabs.find((t) => t.id === rest[0]) || tabs[0];
+    document.title = `${tab ? tab.titre + " · " : ""}${sec.titre} · ${S.titre}`;
+
+    const crumbs = el("div", { class: "crumbs" },
+      el("a", { href: "#/" }, "Accueil"), el("span", { "aria-hidden": "true" }, "›"),
+      el("a", { href: hrefOf([sec.id]) }, sec.titre),
+      tab ? [el("span", { "aria-hidden": "true" }, "›"), el("a", { href: hrefOf([sec.id, tab.id]) }, `${tab.lettre} · ${tab.titre}`)] : null);
+
+    const head = el("header", { class: "sec-head" },
+      el("span", { class: "sec-num" }, sec.num),
+      el("div", {}, el("p", { class: "sec-code" }, `Partie ${sec.num}`), el("h1", {}, sec.titre), sec.resume ? el("p", {}, sec.resume) : null));
+
+    const idx = S.sections.indexOf(sec);
+    const prev = S.sections[idx - 1], next = S.sections[idx + 1];
+    const pager = el("nav", { class: "pager", "aria-label": "Rubriques voisines" },
+      prev ? el("a", { class: "prev", href: hrefOf([prev.id]) }, el("small", {}, "← Précédent"), el("b", {}, prev.titre)) : el("span", {}),
+      next ? el("a", { class: "next", href: hrefOf([next.id]) }, el("small", {}, "Suivant →"), el("b", {}, next.titre)) : null);
+
+    const body = renderChildren(sec, [sec.id], rest, 0);
+    app.replaceChildren(el("article", { style: `--c:${sec.couleur}` }, crumbs, head, body, pager));
+
+    if (focusLetter && /^[a-z]$/.test(focusLetter)) {
+      const target = app.querySelector(`.card[data-letter="${focusLetter}"]`);
+      if (target) {
+        target.classList.add("flash");
+        target.focus({ preventScroll: true });
+        setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
+      }
+    }
+  }
+
+  function planList(node, ids) {
+    const ul = el("ul", { class: "plan-list" });
+    for (const k of node.enfants || []) {
+      if (k.type) {
+        const n = countLeaves(k.items);
+        ul.append(el("li", {}, el("a", { href: hrefOf(ids) + "/" + k.lettre },
+          el("span", { class: "code-chip" }, k.code), `${k.lettre}) ${k.titre}`,
+          n ? el("span", { class: "group-count" }, `${n} ressource${n > 1 ? "s" : ""}`) : el("span", { class: "badge" }, "à venir"))));
+      } else {
+        const p = [...ids, k.id];
+        const nl = !(k.enfants || []).length ? countLeaves(k.items) : 0;
+        ul.append(el("li", {}, el("a", { href: hrefOf(p) }, el("span", { class: "code-chip" }, k.code), k.titre,
+          nl ? el("span", { class: "group-count" }, `${nl} ressource${nl > 1 ? "s" : ""}`) : null), planList(k, p)));
+      }
+    }
+    return ul;
+  }
+
+  function planView() {
+    renderSidebar(null, null, true);
+    document.title = `Plan et références · ${S.titre}`;
+    const view = el("div", { class: "plan" },
+      el("h1", {}, "Plan et références"),
+      el("p", { class: "lead" },
+        "Chaque rubrique a un code : partie (chiffre), onglet (lettre majuscule), carte (lettre minuscule). " +
+        "Dans une carte, les ressources sont numérotées (1, 2, 3… ou 2.1, 2.2… dans un groupe)."),
+      el("p", {}, el("button", { class: "btn btn-ghost", type: "button", onclick: () => window.print() }, svg("print"), "Imprimer ce plan")));
+    for (const sec of S.sections) {
+      view.append(el("section", { class: "plan-sec", style: `--c:${sec.couleur}` },
+        el("h2", {}, el("a", { href: hrefOf([sec.id]) }, el("span", { class: "tile-num" }, sec.num), sec.titre)),
+        (sec.enfants || []).length ? planList(sec, [sec.id])
+          : countLeaves(sec.items) ? el("p", { class: "plan-note" }, `${countLeaves(sec.items)} ressource${countLeaves(sec.items) > 1 ? "s" : ""} (numérotées 1, 2, 3…)`) : null));
+    }
+    app.replaceChildren(view);
+  }
+
+  function searchView(q) {
+    renderSidebar(null);
+    const words = norm(q).split(/\s+/).filter(Boolean);
+    const hits = INDEX.filter((e) => {
+      const hay = norm([e.titre, e.extra || "", e.crumbs.join(" ")].join(" "));
+      return words.every((w) => hay.includes(w));
+    }).slice(0, 60);
+    const go = resolveCode(q);
+    const total = hits.length + (go ? 1 : 0);
+    document.title = `Recherche : ${q} · ${S.titre}`;
+    app.replaceChildren(el("section", { class: "results" },
+      el("h1", {}, "Résultats de la recherche"),
+      el("p", { class: "meta" }, `${total} résultat${total > 1 ? "s" : ""} pour « ${q} »`),
+      total
+        ? el("ul", {},
+            go ? el("li", { class: "result result-go", style: "--c:var(--brand)" },
+              el("a", { href: go.hash }, el("b", {}, `Aller à ${go.code}`), el("small", {}, go.label))) : null,
+            hits.map((h) => el("li", { class: "result", style: `--c:${h.c}` },
+              el("a", { href: h.href }, el("b", {}, h.titre),
+                el("small", {}, (h.code ? h.code + " · " : "") + [h.kind, ...h.crumbs].join(" · "))))))
+        : placeholder("Aucun résultat", "Essayez un autre mot-clé (ex. « jurisprudence », « catalogue ») ou un code (ex. « 4 C c »).")));
+  }
+
+  /* ---------- Routage ---------- */
+  let lastSection = null;
+  function route() {
+    document.body.classList.remove("nav-open");
+    document.getElementById("burger").setAttribute("aria-expanded", "false");
+    const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent);
+    let key = "home";
+    if (parts[0] === "search") {
+      searchView(parts.slice(1).join("/"));
+      key = "search";
+    } else {
+      if (qInput.value) qInput.value = "";
+      if (parts[0] === "plan") { planView(); key = "plan"; }
+      else {
+        const sec = parts.length ? byId(parts[0]) : null;
+        if (sec) { sectionView(sec, parts.slice(1)); key = sec.id; }
+        else homeView();
+      }
+    }
+    if (key !== lastSection) window.scrollTo(0, 0);
+    lastSection = key;
+  }
+  window.addEventListener("hashchange", route);
+
+  /* ---------- Recherche (saisie) ---------- */
+  document.getElementById("search-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const go = resolveCode(qInput.value);
+    if (!go) return;
+    qInput.value = "";
+    if (location.hash === go.hash) route(); else location.hash = go.hash;
+  });
+  qInput.addEventListener("input", () => {
+    const q = qInput.value.trim();
+    if (q.length >= 2) {
+      history.replaceState(null, "", "#/search/" + encodeURIComponent(q));
+      route();
+    } else if (!q && location.hash.startsWith("#/search")) {
+      location.hash = "#/";
+    }
+  });
+
+  /* ---------- Menu mobile ---------- */
+  const burger = document.getElementById("burger");
+  burger.addEventListener("click", () => {
+    const open = document.body.classList.toggle("nav-open");
+    burger.setAttribute("aria-expanded", String(open));
+  });
+  document.getElementById("scrim").addEventListener("click", () => {
+    document.body.classList.remove("nav-open");
+    burger.setAttribute("aria-expanded", "false");
+  });
+
+  route();
+})();
+</script>
 </body>
 </html>
